@@ -3,3 +3,6 @@ test:
 
 findings:
 	python3 plearun_cli.py reports/report_fictional_02.txt records > findings.json
+
+ui:
+	python3 plearun_ui.py

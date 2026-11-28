@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plearun — claim checker</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to results</a>
+  <header class="top">
+    <p class="kicker">Verified findings</p>
+    <h1>Incident claim checker</h1>
+    <p class="lede">Compare a written report to camera logs, dispatch exports, notes, and body-cam transcripts. The same engine as the command-line tool; nothing leaves this machine.</p>
+  </header>
+
+  <main id="main">
+    <section class="panel" aria-labelledby="run-heading">
+      <h2 id="run-heading">Run a check</h2>
+      <div class="modes" role="tablist" aria-label="How to provide files">
+        <button type="button" class="mode is-on" id="tab-sample" aria-selected="true">Sample pack</button>
+        <button type="button" class="mode" id="tab-upload" aria-selected="false">Your files</button>
+      </div>
+
+      <div id="pane-sample" class="pane">
+        <p>Uses <code>reports/report_fictional_02.txt</code> and the bundled <code>records/</code> folder.</p>
+        <button type="button" class="primary" id="run-sample">Check sample report</button>
+      </div>
+
+      <form id="pane-upload" class="pane is-hidden" hidden>
+        <div class="field">
+          <label for="report">Report file</label>
+          <input id="report" name="report" type="file" required>
+        </div>
+        <div class="field">
+          <label for="records">Record files</label>
+          <input id="records" name="records" type="file" multiple required>
+          <p class="hint">CSV, JSON, and WebVTT — same formats as the pack. Select every record you want checked.</p>
+        </div>
+        <button type="submit" class="primary">Check uploaded files</button>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="out-heading">
+      <div class="out-head">
+        <h2 id="out-heading">Findings</h2>
+        <div class="counts" id="counts" hidden></div>
+      </div>
+      <p class="empty" id="empty">Run a check to see findings here.</p>
+      <ol class="findings" id="findings"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Localhost only. Matches the CLI: <code>python plearun_cli.py REPORT RECORDS_DIR</code></p>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
